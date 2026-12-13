@@ -25,6 +25,12 @@ export interface Topic {
   guidingQuestions: GuidingQuestion[];
   levels: Level[];
   connectionSlugs: string[]; // other topic slugs this connects to
+  // Optional Hebrew overrides — used when locale === "he"
+  he?: {
+    title?: string;
+    shortDescription?: string;
+    guidingQuestions?: GuidingQuestion[];
+  };
 }
 
 export interface KeyConcept {

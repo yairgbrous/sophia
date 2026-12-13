@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Topic } from "@/lib/types";
-import { useT } from "@/lib/i18n";
+import { useApp } from "@/lib/i18n";
 import TraditionBadge from "./TraditionBadge";
 
 const ICONS: Record<string, string> = {
@@ -26,10 +26,20 @@ interface Props {
 }
 
 export default function TopicCard({ topic, defaultLevel = "beginner" }: Props) {
-  const t = useT();
+  const { locale, t } = useApp();
   const icon = ICONS[topic.domain] ?? "●";
   const domainLabel = t.domains[topic.domain] ?? topic.domain;
   const levelLabel  = t.levels[defaultLevel as "beginner" | "intermediate" | "advanced"] ?? defaultLevel;
+
+  // Locale-aware fields
+  const isHe = locale === "he";
+  const title = isHe ? (topic.he?.title ?? topic.title) : topic.title;
+  const description = isHe ? (topic.he?.shortDescription ?? topic.shortDescription) : topic.shortDescription;
+  const guidingQ = isHe
+    ? (topic.he?.guidingQuestions?.[0]?.question ?? topic.guidingQuestions[0]?.question)
+    : topic.guidingQuestions[0]?.question;
+
+  void levelLabel; // used implicitly via t.levels display
 
   return (
     <Link href={`/learn/${defaultLevel}/${topic.slug}`} className="card group block p-6 relative overflow-hidden">
@@ -48,12 +58,12 @@ export default function TopicCard({ topic, defaultLevel = "beginner" }: Props) {
       {/* Title */}
       <h3 className="text-xl font-semibold mb-2 group-hover:text-[var(--gold)] transition-colors"
         style={{ fontFamily: "'Cormorant Garamond', serif", color: "var(--cream)" }}>
-        {topic.title}
+        {title}
       </h3>
 
       {/* Description */}
       <p className="text-sm mb-4 leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-        {topic.shortDescription}
+        {description}
       </p>
 
       {/* Traditions */}
@@ -78,9 +88,11 @@ export default function TopicCard({ topic, defaultLevel = "beginner" }: Props) {
       </div>
 
       {/* Guiding question */}
-      <div className="mt-4 pt-4 text-sm italic" style={{ borderTop: "1px solid var(--border-color)", color: "var(--text-muted)" }}>
-        "{topic.guidingQuestions[0].question}"
-      </div>
+      {guidingQ && (
+        <div className="mt-4 pt-4 text-sm italic" style={{ borderTop: "1px solid var(--border-color)", color: "var(--text-muted)" }}>
+          "{guidingQ}"
+        </div>
+      )}
     </Link>
   );
 }

@@ -14,22 +14,22 @@ export const TOPICS: Topic[] = [
     traditions: ["greek", "jewish", "modern", "analytic"],
     guidingQuestions: [
       { question: "Can we ever be certain of anything?", tradition: "greek" },
-      {
-        question:
-          "Is truth something we discover or something we construct?",
-        tradition: "modern",
-      },
-      {
-        question: "What is the relationship between Torah study and truth?",
-        tradition: "jewish",
-      },
-      {
-        question: "What makes a belief justified rather than merely lucky?",
-        tradition: "analytic",
-      },
+      { question: "Is truth something we discover or something we construct?", tradition: "modern" },
+      { question: "What is the relationship between Torah study and truth?", tradition: "jewish" },
+      { question: "What makes a belief justified rather than merely lucky?", tradition: "analytic" },
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["language-and-meaning", "god-and-being", "self-and-identity"],
+    he: {
+      title: "אמת וידע",
+      shortDescription: "מה פירושו לדעת דבר מה? כיצד מגדירות מסורות שונות את האמת — ומדוע זה חשוב?",
+      guidingQuestions: [
+        { question: "האם אפשר להיות בטוח לחלוטין בדבר כלשהו?", tradition: "greek" },
+        { question: "האם האמת היא דבר שאנו מגלים, או שאנו יוצרים?", tradition: "modern" },
+        { question: "מה הקשר בין לימוד תורה לאמת?", tradition: "jewish" },
+        { question: "מה הופך אמונה לידע מוצדק ולא לאמת מקרית?", tradition: "analytic" },
+      ],
+    },
   },
   {
     slug: "god-and-being",
@@ -39,27 +39,23 @@ export const TOPICS: Topic[] = [
       "Does God exist, and what can we say about the nature of ultimate reality? From Aristotle to Maimonides to Kant.",
     traditions: ["greek", "jewish", "modern", "islamic"],
     guidingQuestions: [
-      {
-        question: "What did Aristotle mean by the 'Unmoved Mover'?",
-        tradition: "greek",
-      },
-      {
-        question:
-          "Why does Maimonides say we can only describe God by what God is not?",
-        tradition: "jewish",
-      },
-      {
-        question:
-          "If God is beyond human knowledge, can religious language be meaningful?",
-        tradition: "modern",
-      },
-      {
-        question: "Is Spinoza's God the God of religion or of reason?",
-        tradition: "modern",
-      },
+      { question: "What did Aristotle mean by the 'Unmoved Mover'?", tradition: "greek" },
+      { question: "Why does Maimonides say we can only describe God by what God is not?", tradition: "jewish" },
+      { question: "If God is beyond human knowledge, can religious language be meaningful?", tradition: "modern" },
+      { question: "Is Spinoza's God the God of religion or of reason?", tradition: "modern" },
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["truth-and-knowledge", "time-and-eternity", "language-and-meaning"],
+    he: {
+      title: "אלוהים והוויה",
+      shortDescription: "האם אלוהים קיים, ומה אפשר לומר על טבע המציאות האולטימטיבית? מאריסטו ועד הרמב״ם וקאנט.",
+      guidingQuestions: [
+        { question: "מה כוונת אריסטו ב׳מניע הראשון שאינו מונע׳?", tradition: "greek" },
+        { question: "מדוע אמר הרמב״ם שאפשר לתאר את אלוהים רק בשלילה?", tradition: "jewish" },
+        { question: "אם אלוהים מעבר להשגה אנושית, האם שפה דתית יכולה להיות בעלת משמעות?", tradition: "modern" },
+        { question: "האם אלוהיו של שפינוזה הוא אלוהי הדת או אלוהי התבונה?", tradition: "modern" },
+      ],
+    },
   },
   {
     slug: "ethics-and-the-good-life",
@@ -70,21 +66,22 @@ export const TOPICS: Topic[] = [
     traditions: ["greek", "jewish", "modern", "african", "eastern"],
     guidingQuestions: [
       { question: "What is Aristotle's eudaimonia and can we achieve it today?", tradition: "greek" },
-      {
-        question: "How does the Musar tradition understand character development?",
-        tradition: "jewish",
-      },
-      {
-        question: "Is morality about consequences, duties, or who we are?",
-        tradition: "modern",
-      },
-      {
-        question: "What can Ubuntu philosophy teach Western ethics about community?",
-        tradition: "african",
-      },
+      { question: "How does the Musar tradition understand character development?", tradition: "jewish" },
+      { question: "Is morality about consequences, duties, or who we are?", tradition: "modern" },
+      { question: "What can Ubuntu philosophy teach Western ethics about community?", tradition: "african" },
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["justice-and-society", "self-and-identity", "community-and-covenant"],
+    he: {
+      title: "אתיקה וחיים טובים",
+      shortDescription: "כיצד ראוי לחיות? מידות, חובה, אושר, מצוות — מסורות שונות מציעות תשובות שונות לחלוטין.",
+      guidingQuestions: [
+        { question: "מה היא האודמוניה של אריסטו, והאם ניתן להשיגה כיום?", tradition: "greek" },
+        { question: "כיצד מבינה תנועת המוסר את פיתוח האופי?", tradition: "jewish" },
+        { question: "האם המוסר עוסק בתוצאות, בחובות, או במי שאנחנו?", tradition: "modern" },
+        { question: "מה יכולה פילוסופיית האובונטו ללמד את האתיקה המערבית על קהילה?", tradition: "african" },
+      ],
+    },
   },
   {
     slug: "justice-and-society",
@@ -101,6 +98,16 @@ export const TOPICS: Topic[] = [
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["ethics-and-the-good-life", "community-and-covenant", "free-will-and-determinism"],
+    he: {
+      title: "צדק וחברה",
+      shortDescription: "מה הופך חברה לצודקת? ממדינת אפלטון ועד דיני התורה וצעיף הבערות של רולס.",
+      guidingQuestions: [
+        { question: "האם צדק הוא הרמוניה — כל חלק ממלא את תפקידו הראוי?", tradition: "greek" },
+        { question: "מה דורש הצֶדק (במובן הדתי-מוסרי) שהחוק המערבי מחמיץ?", tradition: "jewish" },
+        { question: "האם תבחר את חוקי חברתך מאחורי צעיף הבערות?", tradition: "modern" },
+        { question: "האם חברה צודקת יכולה להתקיים ללא חלוקה מחדש של עושר?", tradition: "other" },
+      ],
+    },
   },
   {
     slug: "self-and-identity",
@@ -117,6 +124,16 @@ export const TOPICS: Topic[] = [
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["ethics-and-the-good-life", "free-will-and-determinism", "death-and-afterlife"],
+    he: {
+      title: "עצמי וזהות",
+      shortDescription: "מי אני? החיים הנחקרים של סוקרטס, הנשמה היהודית, החופש הסרטריאני, ואין-עצמי בבודהיזם.",
+      guidingQuestions: [
+        { question: "מה כוונת סוקרטס: ׳דע את עצמך׳?", tradition: "greek" },
+        { question: "אם הנשמה היא ניצוץ אלוהי, מה משמעות הדבר לאופן שבו אנו חיים?", tradition: "jewish" },
+        { question: "האם ניתן להיות אותנטי בעולם המעוצב על ידי ציפיות אחרים?", tradition: "continental" },
+        { question: "אם אין עצמי קבוע, מי אחראי למעשינו?", tradition: "eastern" },
+      ],
+    },
   },
   {
     slug: "language-and-meaning",
@@ -133,6 +150,16 @@ export const TOPICS: Topic[] = [
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["truth-and-knowledge", "god-and-being", "self-and-identity"],
+    he: {
+      title: "שפה ומשמעות",
+      shortDescription: "האם השפה מעצבת את המציאות או מתארת אותה? מהמושג העברי של לשון ועד משחקי השפה של ויטגנשטיין.",
+      guidingQuestions: [
+        { question: "האם השפה היא כלא המגביל את המחשבה, או כלי המרחיב אותה?", tradition: "analytic" },
+        { question: "מדוע מייחסת המסורת היהודית משמעות מטאפיזית לאותיות התורה?", tradition: "jewish" },
+        { question: "מהו הלוגוס — מילה, תבונה, או מבנה המציאות?", tradition: "greek" },
+        { question: "האם הדקונסטרוקציה יכולה לחשוף הנחות סמויות בטקסט?", tradition: "continental" },
+      ],
+    },
   },
   {
     slug: "time-and-eternity",
@@ -149,6 +176,16 @@ export const TOPICS: Topic[] = [
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["god-and-being", "death-and-afterlife", "self-and-identity"],
+    he: {
+      title: "זמן ונצח",
+      shortDescription: "האם הזמן אמיתי? האם נצח פירושו זמן אין-סופי או היעדר זמן? הרקליטוס, העולם היהודי, אוגוסטינוס, היידגר.",
+      guidingQuestions: [
+        { question: "האם אפשר לרדת לאותו הנהר פעמיים?", tradition: "greek" },
+        { question: "מה הקשר בין השבת לנצחיות?", tradition: "jewish" },
+        { question: "האם הזמן מאפיין של התודעה או של העולם?", tradition: "modern" },
+        { question: "כיצד משנה הידיעה שנמות את אופן חיינו?", tradition: "continental" },
+      ],
+    },
   },
   {
     slug: "free-will-and-determinism",
@@ -165,6 +202,16 @@ export const TOPICS: Topic[] = [
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["ethics-and-the-good-life", "self-and-identity", "justice-and-society"],
+    he: {
+      title: "חופש רצון ודטרמיניזם",
+      shortDescription: "האם אנחנו חופשיים? גורל הסטואים, חופש הרצון היהודי כיסוד התורה, הדטרמיניזם של שפינוזה, ונוירולוגיה עכשווית.",
+      guidingQuestions: [
+        { question: "אם הכל נקבע מראש על ידי גורמים קודמים, האם ניתן להאשים מישהו?", tradition: "analytic" },
+        { question: "כיצד פייס הרמב״ם בין ידיעת האל לחופש הרצון האנושי?", tradition: "jewish" },
+        { question: "האם חופש ודטרמיניזם יכולים להיות נכונים בו-זמנית?", tradition: "modern" },
+        { question: "מה משמעות הדבר אם נוירולוגיה תוכיח שחופש הרצון הוא אשליה?", tradition: "other" },
+      ],
+    },
   },
   {
     slug: "suffering-and-theodicy",
@@ -181,6 +228,16 @@ export const TOPICS: Topic[] = [
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["god-and-being", "ethics-and-the-good-life", "death-and-afterlife"],
+    he: {
+      title: "סבל ותיאודיציה",
+      shortDescription: "מדוע הצדיקים סובלים? איוב, הטרגדיה היוונית, האבסורד של קאמי, ותיאולוגיה שלאחר השואה.",
+      guidingQuestions: [
+        { question: "מה טענתו של איוב כנגד האל — והאם הוא צודק?", tradition: "jewish" },
+        { question: "האם הטרגדיה היוונית מציעה סוג של חכמה על הסבל?", tradition: "greek" },
+        { question: "לאחר אושוויץ, האם עוד ניתן לדבר על אלוהים?", tradition: "jewish" },
+        { question: "האם קאמי צודק כי המרד הוא התגובה היחידה הישרה לאבסורד?", tradition: "modern" },
+      ],
+    },
   },
   {
     slug: "community-and-covenant",
@@ -197,6 +254,16 @@ export const TOPICS: Topic[] = [
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["justice-and-society", "ethics-and-the-good-life", "self-and-identity"],
+    he: {
+      title: "קהילה וברית",
+      shortDescription: "מה מאחד אותנו? הפוליס היווני, הברית היהודית, תיאוריית החוזה החברתי, והביקורת הקהילתנית.",
+      guidingQuestions: [
+        { question: "האם אריסטו צודק שבני האדם הם חיות פוליטיות שאינן יכולות לשגשג מחוץ לקהילה?", tradition: "greek" },
+        { question: "מהי ברית, וכיצד היא שונה מחוזה?", tradition: "jewish" },
+        { question: "מי מהם צדק בעניין החוזה החברתי — הובס, לוק, או רוסו?", tradition: "modern" },
+        { question: "האם האינדיווידואליזם הליברלי יכול להסביר את ערך הקהילה?", tradition: "other" },
+      ],
+    },
   },
   {
     slug: "beauty-and-aesthetics",
@@ -213,6 +280,16 @@ export const TOPICS: Topic[] = [
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["god-and-being", "ethics-and-the-good-life", "language-and-meaning"],
+    he: {
+      title: "יופי ואסתטיקה",
+      shortDescription: "מהו יופי? האם הוא נמצא בעיני המתבונן, או בעצם הדבר? צורות אפלטון, קבלה, והנשגב של קאנט.",
+      guidingQuestions: [
+        { question: "האם היפה זהה לטוב?", tradition: "greek" },
+        { question: "כיצד מבינה הקבלה את היופי (נוי) כתכונה אלוהית?", tradition: "jewish" },
+        { question: "מה ההבדל בין היפה לנשגב?", tradition: "modern" },
+        { question: "האם אמנות שמפריעה לנו יכולה להיות גם יפה?", tradition: "other" },
+      ],
+    },
   },
   {
     slug: "death-and-afterlife",
@@ -229,6 +306,16 @@ export const TOPICS: Topic[] = [
     ],
     levels: ["beginner", "intermediate", "advanced"],
     connectionSlugs: ["self-and-identity", "time-and-eternity", "suffering-and-theodicy"],
+    he: {
+      title: "מוות ועולם הבא",
+      shortDescription: "מה קורה כשאנחנו מתים — והאם התשובה משנה את אופן חיינו? סוקרטס, עולם הבא, אפיקורוס, היידגר.",
+      guidingQuestions: [
+        { question: "סוקרטס אומר שהמוות הוא שינה עמוקה או מפגש עם גדולי הרוח — מדוע זה לא מפחיד?", tradition: "greek" },
+        { question: "מה המסורת היהודית באמת מלמדת על העולם הבא, ומדוע אין תשובה אחת?", tradition: "jewish" },
+        { question: "אם אפיקורוס צודק שהמוות אינו עניין לנו — האם זה מנחם או מאכזב?", tradition: "greek" },
+        { question: "כיצד משנה מושג ההיות-לקראת-המוות של היידגר את החיים האותנטיים?", tradition: "continental" },
+      ],
+    },
   },
 ];
 

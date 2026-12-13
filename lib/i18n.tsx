@@ -138,6 +138,11 @@ const T = {
       totalTime: "minutes total",
       activities: "discussion activities",
       segments: "lecture segments",
+      // Interactive elements
+      traditionMap: "Traditions at a Glance",
+      traditionMapSub: "— how each tradition contributes to this lesson",
+      crossBridgeLearn: "Cross-Tradition Connection",
+      noConceptsForTrad: "No concepts for this tradition in this lesson.",
     },
 
     levels: {
@@ -306,6 +311,11 @@ const T = {
       totalTime: "דקות סה\"כ",
       activities: "פעילויות דיון",
       segments: "חלקי הרצאה",
+      // Interactive elements
+      traditionMap: "מסורות במבט אחד",
+      traditionMapSub: "— כיצד כל מסורת תורמת לשיעור זה",
+      crossBridgeLearn: "חיבור בין מסורות",
+      noConceptsForTrad: "אין מושגים למסורת זו בשיעור.",
     },
 
     levels: {

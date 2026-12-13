@@ -2,16 +2,29 @@
 import { useState, useEffect, useCallback } from "react";
 import {
   BookOpen, GraduationCap, Clock, Target, Lightbulb,
-  MessageCircle, BookMarked, Users, ArrowRight,
+  MessageCircle, BookMarked, Users, ArrowRight, GitMerge,
   ChevronDown, ChevronUp, CheckCircle2, Loader2,
 } from "lucide-react";
-import type { Lesson, KeyConcept, ReadingItem } from "@/lib/types";
+import type { Lesson, KeyConcept, ReadingItem, Tradition } from "@/lib/types";
 import type { Level } from "@/lib/types";
 import { useApp, useT } from "@/lib/i18n";
 import TraditionBadge from "./TraditionBadge";
 import LevelBadge from "./LevelBadge";
 import ModeToggle from "./ModeToggle";
 import { getLesson } from "@/lib/content";
+
+// ─── Tradition colour palette ──────────────────────────────────────────────────
+const TRAD_COLORS: Record<string, { bg: string; border: string; text: string }> = {
+  jewish:      { bg: "rgba(192,57,43,0.08)",   border: "rgba(192,57,43,0.3)",   text: "var(--jewish-color)" },
+  greek:       { bg: "rgba(41,128,185,0.08)",  border: "rgba(41,128,185,0.3)",  text: "var(--greek-color)" },
+  modern:      { bg: "rgba(39,174,96,0.08)",   border: "rgba(39,174,96,0.3)",   text: "var(--modern-color)" },
+  analytic:    { bg: "rgba(142,68,173,0.08)",  border: "rgba(142,68,173,0.3)",  text: "#b97ed9" },
+  continental: { bg: "rgba(241,196,15,0.08)",  border: "rgba(241,196,15,0.3)",  text: "var(--gold)" },
+  eastern:     { bg: "rgba(230,126,34,0.08)",  border: "rgba(230,126,34,0.3)",  text: "#e67e22" },
+  islamic:     { bg: "rgba(26,188,156,0.08)",  border: "rgba(26,188,156,0.3)",  text: "#1abc9c" },
+  african:     { bg: "rgba(211,84,0,0.08)",    border: "rgba(211,84,0,0.3)",    text: "#d35400" },
+  other:       { bg: "rgba(127,140,141,0.08)", border: "rgba(127,140,141,0.3)", text: "#7f8c8d" },
+};
 
 // ─── Markdown renderer ────────────────────────────────────────────────────────
 function renderMd(text: string) {
@@ -66,6 +79,153 @@ function ConceptCard({ c }: { c: KeyConcept }) {
         </div>
       )}
     </button>
+  );
+}
+
+// ─── Tradition grid (interactive diagram) ────────────────────────────────────
+function TraditionGrid({ concepts }: { concepts: KeyConcept[] }) {
+  const t = useT();
+  const [activeTrad, setActiveTrad] = useState<Tradition | null>(null);
+
+  // Collect distinct traditions present in concepts
+  const traditionsInLesson = Array.from(
+    new Set(concepts.map((c) => c.tradition).filter(Boolean) as Tradition[])
+  );
+
+  if (traditionsInLesson.length < 2) return null;
+
+  const filtered = activeTrad
+    ? concepts.filter((c) => c.tradition === activeTrad)
+    : concepts;
+
+  return (
+    <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid var(--border-color)", background: "var(--bg-card)" }}>
+      {/* Header */}
+      <div className="px-5 py-4" style={{ borderBottom: "1px solid var(--border-color)", background: "var(--gold-faint)" }}>
+        <div className="flex items-center gap-2">
+          <GitMerge size={16} style={{ color: "var(--gold)" }} />
+          <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem", color: "var(--gold)", fontWeight: 600 }}>
+            {t.lesson.traditionMap}
+          </span>
+          <span className="text-xs" style={{ color: "var(--text-muted)" }}>{t.lesson.traditionMapSub}</span>
+        </div>
+      </div>
+
+      {/* Tradition filter tabs */}
+      <div className="flex flex-wrap gap-2 px-5 py-3" style={{ borderBottom: "1px solid var(--border-color)" }}>
+        <button
+          onClick={() => setActiveTrad(null)}
+          className="px-3 py-1 rounded-full text-xs font-medium transition-all"
+          style={{
+            background: activeTrad === null ? "var(--gold-faint)" : "transparent",
+            border: `1px solid ${activeTrad === null ? "var(--border-hover)" : "var(--border-color)"}`,
+            color: activeTrad === null ? "var(--gold)" : "var(--text-muted)",
+          }}
+        >
+          {t.catalog.all}
+        </button>
+        {traditionsInLesson.map((tr) => {
+          const col = TRAD_COLORS[tr] ?? TRAD_COLORS.other;
+          const isActive = activeTrad === tr;
+          return (
+            <button
+              key={tr}
+              onClick={() => setActiveTrad(isActive ? null : tr)}
+              className="px-3 py-1 rounded-full text-xs font-medium transition-all"
+              style={{
+                background: isActive ? col.bg : "transparent",
+                border: `1px solid ${isActive ? col.border : "var(--border-color)"}`,
+                color: isActive ? col.text : "var(--text-muted)",
+              }}
+            >
+              {t.tradLabels[tr as keyof typeof t.tradLabels] ?? tr}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Concept rows */}
+      <div className="divide-y" style={{ divideColor: "var(--border-color)" }}>
+        {filtered.map((c) => {
+          const col = c.tradition ? (TRAD_COLORS[c.tradition] ?? TRAD_COLORS.other) : TRAD_COLORS.other;
+          return (
+            <div key={c.term} className="px-5 py-3 flex items-start gap-3"
+              style={{ background: col.bg }}>
+              <div className="flex-shrink-0 mt-1">
+                <span className="text-xs px-2 py-0.5 rounded-full font-medium"
+                  style={{ background: col.bg, border: `1px solid ${col.border}`, color: col.text }}>
+                  {c.tradition ? (t.tradLabels[c.tradition as keyof typeof t.tradLabels] ?? c.tradition) : "—"}
+                </span>
+              </div>
+              <div>
+                <p className="font-semibold text-sm" style={{ fontFamily: "'Cormorant Garamond', serif", color: "var(--cream)", fontSize: "1rem" }}>
+                  {c.term}
+                </p>
+                <p className="text-xs leading-relaxed mt-0.5" style={{ color: "var(--text-secondary)" }}>
+                  {c.definition.length > 160 ? c.definition.slice(0, 160) + "…" : c.definition}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ─── Cross-tradition bridge panel (interactive) ───────────────────────────────
+function CrossTraditionPanel({ lesson }: { lesson: Lesson }) {
+  const t = useT();
+  const [expanded, setExpanded] = useState(false);
+  const bridge = lesson.teachingBlueprint.crossTraditionBridge;
+  if (!bridge.connections.length) return null;
+
+  return (
+    <section>
+      <SectionHead icon={<GitMerge size={17} />} label={t.lesson.crossBridgeLearn} />
+      <div className="mt-4 space-y-4">
+        {bridge.connections.map((conn, i) => (
+          <div key={i} className="rounded-xl overflow-hidden" style={{ border: "1px solid var(--border-color)" }}>
+            {/* Connection visual */}
+            <div className="p-4 flex flex-col sm:flex-row items-stretch gap-3" style={{ background: "var(--bg-card)" }}>
+              {/* From */}
+              <div className="flex-1 rounded-lg p-3 text-sm font-medium text-center"
+                style={{ background: "rgba(41,128,185,0.08)", border: "1px solid rgba(41,128,185,0.25)", color: "var(--greek-color)" }}>
+                {conn.from}
+              </div>
+              {/* Arrow */}
+              <div className="flex items-center justify-center flex-shrink-0 self-center">
+                <div className="flex items-center gap-1" style={{ color: "var(--gold)" }}>
+                  <div style={{ width: 24, height: 1, background: "var(--gold)" }} />
+                  <ArrowRight size={14} className="flip-rtl" />
+                </div>
+              </div>
+              {/* To */}
+              <div className="flex-1 rounded-lg p-3 text-sm font-medium text-center"
+                style={{ background: "rgba(192,57,43,0.08)", border: "1px solid rgba(192,57,43,0.25)", color: "var(--jewish-color)" }}>
+                {conn.to}
+              </div>
+            </div>
+            {/* Link text — expandable */}
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className="w-full px-4 py-3 text-start flex items-start gap-2 transition-all"
+              style={{ background: "var(--gold-faint)", borderTop: "1px solid var(--border-color)" }}
+              aria-expanded={expanded}
+            >
+              <span className="text-xs leading-relaxed flex-1" style={{ fontFamily: "'EB Garamond', serif", fontSize: "0.95rem", color: "var(--text-secondary)" }}>
+                {expanded ? conn.link : (conn.link.length > 180 ? conn.link.slice(0, 180) + "…" : conn.link)}
+              </span>
+              {conn.link.length > 180 && (
+                expanded
+                  ? <ChevronUp size={13} style={{ color: "var(--text-muted)", flexShrink: 0, marginTop: 2 }} />
+                  : <ChevronDown size={13} style={{ color: "var(--text-muted)", flexShrink: 0, marginTop: 2 }} />
+              )}
+            </button>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -283,6 +443,9 @@ function LearnView({ lesson }: { lesson: Lesson }) {
         </div>
       </section>
 
+      {/* Interactive: Tradition Grid */}
+      <TraditionGrid concepts={lesson.keyConcepts} />
+
       {/* Narrative */}
       <section>
         <SectionHead icon={<BookOpen size={17} />} label={t.lesson.theLesson} />
@@ -304,6 +467,9 @@ function LearnView({ lesson }: { lesson: Lesson }) {
           ))}
         </div>
       </section>
+
+      {/* Interactive: Cross-Tradition Bridge */}
+      <CrossTraditionPanel lesson={lesson} />
 
       {/* Readings */}
       <section>
