@@ -1,15 +1,18 @@
+"use client";
 import type { Level } from "@/lib/types";
+import { useT } from "@/lib/i18n";
 
-const CONFIG: Record<Level, { label: string; cls: string }> = {
-  beginner:     { label: "Beginner",     cls: "pill-beginner"     },
-  intermediate: { label: "Intermediate", cls: "pill-intermediate" },
-  advanced:     { label: "Advanced",     cls: "pill-advanced"     },
+const CLS: Record<Level, string> = {
+  beginner:     "pill-beginner",
+  intermediate: "pill-intermediate",
+  advanced:     "pill-advanced",
 };
 
 export default function LevelBadge({ level }: { level: Level }) {
-  const { label, cls } = CONFIG[level];
+  const t = useT();
+  const label = t.levels[level];
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${cls}`}>
+    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${CLS[level]}`}>
       {label}
     </span>
   );
