@@ -1,10 +1,11 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { getLesson } from "@/lib/content";
 import type { KeyConcept } from "@/lib/types";
 import TraditionBadge from "./TraditionBadge";
+import { useApp } from "@/lib/i18n";
 
 interface Props {
   slug: string;
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export default function FlashcardClient({ slug, topicTitle, levels }: Props) {
+  const { t, locale } = useApp();
   const [cards, setCards] = useState<KeyConcept[]>([]);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -23,7 +25,7 @@ export default function FlashcardClient({ slug, topicTitle, levels }: Props) {
     (async () => {
       const all: KeyConcept[] = [];
       for (const lv of levels) {
-        const lesson = await getLesson(slug, lv as "beginner" | "intermediate" | "advanced", "en");
+        const lesson = await getLesson(slug, lv as "beginner" | "intermediate" | "advanced", locale);
         if (lesson) all.push(...lesson.keyConcepts);
       }
       // Deduplicate by term
@@ -32,7 +34,7 @@ export default function FlashcardClient({ slug, topicTitle, levels }: Props) {
       setCards(unique);
       setLoading(false);
     })();
-  }, [slug, levels]);
+  }, [slug, levels, locale]);
 
   const prev = useCallback(() => { setFlipped(false); setIndex((i) => (i > 0 ? i - 1 : cards.length - 1)); }, [cards.length]);
   const next = useCallback(() => { setFlipped(false); setIndex((i) => (i < cards.length - 1 ? i + 1 : 0)); }, [cards.length]);
@@ -52,10 +54,11 @@ export default function FlashcardClient({ slug, topicTitle, levels }: Props) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div style={{ color: "var(--gold)", fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem" }}>
-          Loading cards…
-        </div>
+      <div className="flex items-center justify-center min-h-screen gap-3">
+        <Loader2 size={24} className="animate-spin" style={{ color: "var(--gold)" }} />
+        <span style={{ color: "var(--text-muted)", fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem" }}>
+          {t.lesson.flashcardLoading}
+        </span>
       </div>
     );
   }
@@ -64,8 +67,11 @@ export default function FlashcardClient({ slug, topicTitle, levels }: Props) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen gap-4 px-6">
         <div style={{ fontSize: "3rem", fontFamily: "'Cormorant Garamond', serif", color: "var(--gold)" }}>✦</div>
-        <p style={{ color: "var(--text-secondary)" }}>No flashcards found for this topic.</p>
-        <Link href={`/learn/beginner/${slug}`} style={{ color: "var(--gold)" }}>← Back to lesson</Link>
+        <p style={{ color: "var(--text-secondary)" }}>{t.lesson.flashcardEmpty}</p>
+        <Link href={`/learn/beginner/${slug}`} className="flex items-center gap-1.5" style={{ color: "var(--gold)" }}>
+          <ArrowLeft size={14} className="flip-rtl" />
+          {t.lesson.flashcardBack}
+        </Link>
       </div>
     );
   }
@@ -77,13 +83,13 @@ export default function FlashcardClient({ slug, topicTitle, levels }: Props) {
         <Link href={`/learn/beginner/${slug}`} className="flex items-center gap-2 text-sm transition-opacity hover:opacity-70"
           style={{ color: "var(--text-muted)" }}>
           <ArrowLeft size={15} className="flip-rtl" />
-          Back to lesson
+          {t.lesson.flashcardBack}
         </Link>
         <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem", color: "var(--cream)" }}>
           {topicTitle}
         </div>
         <div className="text-sm" style={{ color: "var(--text-muted)" }}>
-          {index + 1} / {cards.length}
+          {index + 1} {t.lesson.lessonOf} {cards.length}
         </div>
       </div>
 
@@ -129,7 +135,7 @@ export default function FlashcardClient({ slug, topicTitle, levels }: Props) {
                 {card.term}
               </p>
               <p className="mt-6 text-sm" style={{ color: "var(--text-muted)" }}>
-                tap or press Space to flip
+                {t.lesson.flashcardTap}
               </p>
             </div>
 
@@ -162,23 +168,23 @@ export default function FlashcardClient({ slug, topicTitle, levels }: Props) {
         {/* Controls */}
         <div className="flex items-center gap-6 mt-10">
           <button onClick={prev} className="card p-3 rounded-full transition-all hover:scale-105"
-            aria-label="Previous card">
+            aria-label={t.lesson.prevLesson}>
             <ChevronLeft size={20} style={{ color: "var(--gold)" }} />
           </button>
           <button onClick={flip} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all hover:scale-105"
             style={{ background: "var(--gold-faint)", border: "1px solid var(--border-hover)", color: "var(--gold)" }}>
             <RotateCcw size={14} />
-            Flip
+            {t.lesson.flashcardFlip}
           </button>
           <button onClick={next} className="card p-3 rounded-full transition-all hover:scale-105"
-            aria-label="Next card">
+            aria-label={t.lesson.nextLesson}>
             <ChevronRight size={20} style={{ color: "var(--gold)" }} />
           </button>
         </div>
 
         {/* Keyboard hint */}
         <p className="mt-6 text-xs" style={{ color: "var(--text-muted)" }}>
-          ← → navigate &nbsp;·&nbsp; Space flip
+          {t.lesson.flashcardHint}
         </p>
       </div>
     </div>

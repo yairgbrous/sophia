@@ -134,7 +134,7 @@ export default function Home() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs uppercase tracking-widest mb-0.5" style={{ color: "var(--text-muted)" }}>
-                  Continue Learning · {readCount} lesson{readCount !== 1 ? "s" : ""} read
+                  {t.continueLearn} · {readCount} {readCount === 1 ? t.lessonsRead_one : t.lessonsRead_other}
                 </p>
                 <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem", color: "var(--cream)", fontWeight: 600 }}>
                   {title}

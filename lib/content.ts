@@ -83,6 +83,10 @@ export async function getLesson(slug: string, level: Level, locale: Locale = "en
   }
 }
 
+export function hasNativeLesson(slug: string, level: Level, locale: Locale): boolean {
+  return `${locale}/${slug}-${level}` in REGISTRY;
+}
+
 export function hasLesson(slug: string, level: Level, locale: Locale = "en"): boolean {
   const localeKey = `${locale}/${slug}-${level}`;
   const enKey = `en/${slug}-${level}`;

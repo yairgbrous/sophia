@@ -147,7 +147,21 @@ const T = {
       nextLesson: "Next",
       backToTop: "Back to top",
       lessonOf: "of",
+      flashcardsBtn: "Flashcards",
+      printBtn: "Print",
+      translating: "Translating lesson…",
+      translatingNote: "Saved — won't load again",
+      flashcardBack: "Back to lesson",
+      flashcardTap: "tap or press Space to flip",
+      flashcardFlip: "Flip",
+      flashcardHint: "← → navigate · Space flip",
+      flashcardLoading: "Loading cards…",
+      flashcardEmpty: "No flashcards found",
     },
+
+    continueLearn: "Continue Learning",
+    lessonsRead_one: "lesson read",
+    lessonsRead_other: "lessons read",
 
     levels: {
       beginner: "Beginner",
@@ -324,7 +338,21 @@ const T = {
       nextLesson: "הבא",
       backToTop: "חזרה לראש",
       lessonOf: "מתוך",
+      flashcardsBtn: "כרטיסיות",
+      printBtn: "הדפסה",
+      translating: "מתרגם את השיעור…",
+      translatingNote: "נשמר — לא יידרש שוב",
+      flashcardBack: "חזרה לשיעור",
+      flashcardTap: "לחץ או הקש Space להפיכה",
+      flashcardFlip: "הפוך",
+      flashcardHint: "← → ניווט · Space הפוך",
+      flashcardLoading: "טוען כרטיסיות…",
+      flashcardEmpty: "לא נמצאו כרטיסיות",
     },
+
+    continueLearn: "המשך לימוד",
+    lessonsRead_one: "שיעור נלמד",
+    lessonsRead_other: "שיעורים נלמדו",
 
     levels: {
       beginner: "מתחיל",

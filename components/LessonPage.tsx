@@ -13,9 +13,10 @@ import { useApp, useT } from "@/lib/i18n";
 import TraditionBadge from "./TraditionBadge";
 import LevelBadge from "./LevelBadge";
 import ModeToggle from "./ModeToggle";
-import { getLesson } from "@/lib/content";
+import { getLesson, hasNativeLesson } from "@/lib/content";
 import { getAdjacentLessons, getTopicBySlug } from "@/lib/curriculum";
 import { markRead } from "@/lib/progress";
+import { getCachedTranslation, translateLesson } from "@/lib/translate";
 
 // ─── Tradition colour palette ──────────────────────────────────────────────────
 const TRAD_COLORS: Record<string, { bg: string; border: string; text: string }> = {
@@ -397,13 +398,44 @@ export default function LessonPage({ slug, level }: Props) {
   const [mode, setMode] = useState<"learn" | "teach">("learn");
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [loading, setLoading] = useState(true);
+  const [translating, setTranslating] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
-    const l = await getLesson(slug, level, locale);
-    setLesson(l);
-    if (l) markRead(slug, level);
-    setLoading(false);
+    setTranslating(false);
+
+    const needsTranslation = locale === "he" && !hasNativeLesson(slug, level, "he");
+
+    if (needsTranslation) {
+      // Check cache first (instant)
+      const cached = getCachedTranslation(slug, level);
+      if (cached) {
+        setLesson(cached);
+        markRead(slug, level);
+        setLoading(false);
+        return;
+      }
+      // Load English source then translate
+      const enLesson = await getLesson(slug, level, "en");
+      setLoading(false);
+      if (!enLesson) { setLesson(null); return; }
+      setTranslating(true);
+      try {
+        const translated = await translateLesson(slug, level, enLesson);
+        setLesson(translated);
+        markRead(slug, level);
+      } catch {
+        // Fall back to English on translation error
+        setLesson(enLesson);
+        markRead(slug, level);
+      }
+      setTranslating(false);
+    } else {
+      const l = await getLesson(slug, level, locale);
+      setLesson(l);
+      if (l) markRead(slug, level);
+      setLoading(false);
+    }
   }, [slug, level, locale]);
 
   useEffect(() => { load(); }, [load]);
@@ -412,6 +444,18 @@ export default function LessonPage({ slug, level }: Props) {
     return (
       <div className="flex items-center justify-center py-32">
         <Loader2 size={28} className="animate-spin" style={{ color: "var(--gold)" }} />
+      </div>
+    );
+  }
+
+  if (translating) {
+    return (
+      <div className="flex flex-col items-center justify-center py-32 gap-4">
+        <Loader2 size={28} className="animate-spin" style={{ color: "var(--gold)" }} />
+        <p style={{ fontFamily: "'Frank Ruhl Libre', serif", color: "var(--text-secondary)", fontSize: "1.1rem" }}>
+          {t.lesson.translating}
+        </p>
+        <p className="text-xs" style={{ color: "var(--text-muted)" }}>{t.lesson.translatingNote}</p>
       </div>
     );
   }
@@ -514,9 +558,9 @@ export default function LessonPage({ slug, level }: Props) {
               <Link href={`/flashcards/${slug}`}
                 className="no-print flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all hover:scale-105"
                 style={{ background: "var(--gold-faint)", border: "1px solid var(--border-hover)", color: "var(--gold)" }}
-                title="Study flashcards">
+                title={t.lesson.flashcardsBtn}>
                 <Layers size={12} />
-                Flashcards
+                {t.lesson.flashcardsBtn}
               </Link>
               <ModeToggle mode={mode} onChange={setMode} />
             </div>
@@ -655,9 +699,9 @@ function TeachView({ lesson }: { lesson: Lesson }) {
             onClick={() => window.print()}
             className="no-print flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all hover:scale-105"
             style={{ background: "rgba(41,128,185,0.1)", border: "1px solid rgba(41,128,185,0.3)", color: "var(--greek-color)" }}
-            title="Print blueprint">
+            title={t.lesson.printBtn}>
             <Printer size={12} />
-            Print
+            {t.lesson.printBtn}
           </button>
         </div>
         <div className="flex flex-wrap gap-4 text-sm" style={{ color: "var(--text-secondary)" }}>
