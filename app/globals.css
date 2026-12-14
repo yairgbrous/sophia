@@ -193,6 +193,23 @@ h1, h2, h3, h4, h5, h6 {
 .lesson-prose ul, .lesson-prose ol { padding-inline-start: 1.5rem; margin-bottom: 1.2rem; }
 .lesson-prose li { margin-bottom: 0.4rem; }
 
+/* Drop cap on first paragraph of narrative */
+.lesson-drop-cap > p:first-of-type::first-letter {
+  float: left;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 0.78;
+  margin-inline-end: 0.08em;
+  margin-top: 0.1em;
+}
+[dir="rtl"] .lesson-drop-cap > p:first-of-type::first-letter {
+  float: right;
+  margin-inline-end: 0;
+  margin-inline-start: 0.08em;
+}
+
 /* ══════════════════════════════════════════════════════════════
    CARDS
 ══════════════════════════════════════════════════════════════ */

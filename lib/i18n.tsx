@@ -143,6 +143,10 @@ const T = {
       traditionMapSub: "— how each tradition contributes to this lesson",
       crossBridgeLearn: "Cross-Tradition Connection",
       noConceptsForTrad: "No concepts for this tradition in this lesson.",
+      prevLesson: "Previous",
+      nextLesson: "Next",
+      backToTop: "Back to top",
+      lessonOf: "of",
     },
 
     levels: {
@@ -316,6 +320,10 @@ const T = {
       traditionMapSub: "— כיצד כל מסורת תורמת לשיעור זה",
       crossBridgeLearn: "חיבור בין מסורות",
       noConceptsForTrad: "אין מושגים למסורת זו בשיעור.",
+      prevLesson: "הקודם",
+      nextLesson: "הבא",
+      backToTop: "חזרה לראש",
+      lessonOf: "מתוך",
     },
 
     levels: {

@@ -490,3 +490,33 @@ export function getTopicsByTradition(tradition: string): Topic[] {
 export function getTopicsByDomain(domain: string): Topic[] {
   return TOPICS.filter((t) => t.domain === domain);
 }
+
+// Helper: get prev/next lesson in curriculum sequence
+// Order: for each topic (in TOPICS order), beginner → intermediate → advanced
+const LEVEL_ORDER = ["beginner", "intermediate", "advanced"] as const;
+type LessonRef = { slug: string; level: "beginner" | "intermediate" | "advanced"; title: string };
+
+function buildSequence(): LessonRef[] {
+  const seq: LessonRef[] = [];
+  for (const topic of TOPICS) {
+    for (const lv of LEVEL_ORDER) {
+      if (topic.levels.includes(lv)) {
+        seq.push({ slug: topic.slug, level: lv, title: topic.title });
+      }
+    }
+  }
+  return seq;
+}
+
+export function getAdjacentLessons(slug: string, level: string): {
+  prev: LessonRef | null;
+  next: LessonRef | null;
+} {
+  const seq = buildSequence();
+  const idx = seq.findIndex((l) => l.slug === slug && l.level === level);
+  if (idx === -1) return { prev: null, next: null };
+  return {
+    prev: idx > 0 ? seq[idx - 1] : null,
+    next: idx < seq.length - 1 ? seq[idx + 1] : null,
+  };
+}

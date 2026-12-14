@@ -1,9 +1,10 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import {
   BookOpen, GraduationCap, Clock, Target, Lightbulb,
   MessageCircle, BookMarked, Users, ArrowRight, GitMerge,
-  ChevronDown, ChevronUp, CheckCircle2, Loader2,
+  ChevronDown, ChevronUp, ChevronLeft, ArrowUp, CheckCircle2, Loader2,
 } from "lucide-react";
 import type { Lesson, KeyConcept, ReadingItem, Tradition } from "@/lib/types";
 import type { Level } from "@/lib/types";
@@ -12,6 +13,7 @@ import TraditionBadge from "./TraditionBadge";
 import LevelBadge from "./LevelBadge";
 import ModeToggle from "./ModeToggle";
 import { getLesson } from "@/lib/content";
+import { getAdjacentLessons } from "@/lib/curriculum";
 
 // ─── Tradition colour palette ──────────────────────────────────────────────────
 const TRAD_COLORS: Record<string, { bg: string; border: string; text: string }> = {
@@ -51,11 +53,13 @@ function inline(text: string): React.ReactNode {
 // ─── Concept card ─────────────────────────────────────────────────────────────
 function ConceptCard({ c }: { c: KeyConcept }) {
   const [open, setOpen] = useState(false);
+  const col = c.tradition ? (TRAD_COLORS[c.tradition] ?? TRAD_COLORS.other) : null;
   return (
     <button
       className="card p-4 w-full text-start transition-all"
       onClick={() => setOpen(!open)}
       aria-expanded={open}
+      style={col ? { borderInlineStart: `3px solid ${col.border}` } : undefined}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2 flex-wrap">
@@ -281,6 +285,105 @@ function Step({
   );
 }
 
+// ─── Reading progress bar ─────────────────────────────────────────────────────
+function ReadingProgressBar() {
+  const [pct, setPct] = useState(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const el = document.documentElement;
+      const height = el.scrollHeight - el.clientHeight;
+      setPct(height > 0 ? (el.scrollTop / height) * 100 : 0);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <div style={{ position: "fixed", top: 0, insetInlineStart: 0, insetInlineEnd: 0, height: 3, zIndex: 200, pointerEvents: "none" }}>
+      <div style={{
+        height: "100%",
+        width: `${pct}%`,
+        background: "linear-gradient(to right, var(--gold-dim), var(--gold), var(--gold-light))",
+        transition: "width 0.1s linear",
+        borderRadius: "0 2px 2px 0",
+      }} />
+    </div>
+  );
+}
+
+// ─── Scroll-to-top button ─────────────────────────────────────────────────────
+function ScrollToTop() {
+  const t = useT();
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 600);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  if (!visible) return null;
+  return (
+    <button
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label={t.lesson.backToTop}
+      className="card"
+      style={{
+        position: "fixed",
+        bottom: "1.75rem",
+        insetInlineEnd: "1.75rem",
+        zIndex: 50,
+        width: 40,
+        height: 40,
+        borderRadius: "50%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        cursor: "pointer",
+        boxShadow: "var(--shadow-md)",
+      }}
+    >
+      <ArrowUp size={16} style={{ color: "var(--gold)" }} />
+    </button>
+  );
+}
+
+// ─── Prev / Next lesson footer ────────────────────────────────────────────────
+function LessonNavFooter({ slug, level }: { slug: string; level: Level }) {
+  const t = useT();
+  const { prev, next } = getAdjacentLessons(slug, level);
+  if (!prev && !next) return null;
+  return (
+    <div style={{ borderTop: "1px solid var(--border-color)", paddingTop: "2rem" }}>
+      <div className="grid sm:grid-cols-2 gap-4">
+        {prev ? (
+          <Link href={`/learn/${prev.level}/${prev.slug}`}
+            className="card group p-4 flex flex-col gap-2">
+            <span className="text-xs flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
+              <ChevronLeft size={12} className="flip-rtl" />
+              {t.lesson.prevLesson}
+            </span>
+            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem", color: "var(--cream)", fontWeight: 600, lineHeight: 1.2 }}>
+              {prev.title}
+            </p>
+            <LevelBadge level={prev.level} />
+          </Link>
+        ) : <div />}
+        {next ? (
+          <Link href={`/learn/${next.level}/${next.slug}`}
+            className="card group p-4 flex flex-col gap-2 items-end text-end">
+            <span className="text-xs flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
+              {t.lesson.nextLesson}
+              <ArrowRight size={12} className="flip-rtl" />
+            </span>
+            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem", color: "var(--cream)", fontWeight: 600, lineHeight: 1.2 }}>
+              {next.title}
+            </p>
+            <LevelBadge level={next.level} />
+          </Link>
+        ) : <div />}
+      </div>
+    </div>
+  );
+}
+
 // ─── Main ─────────────────────────────────────────────────────────────────────
 interface Props {
   slug: string;
@@ -334,6 +437,8 @@ export default function LessonPage({ slug, level }: Props) {
 
   return (
     <div style={{ minHeight: "100vh", paddingBottom: "5rem" }}>
+      <ReadingProgressBar />
+      <ScrollToTop />
       {/* Header */}
       <div
         className="relative overflow-hidden"
@@ -417,12 +522,17 @@ export default function LessonPage({ slug, level }: Props) {
 }
 
 // ─── Learn view ───────────────────────────────────────────────────────────────
+const FADE = (delay: number) => ({
+  animation: "fadeUp 0.45s ease both",
+  animationDelay: `${delay}s`,
+});
+
 function LearnView({ lesson }: { lesson: Lesson }) {
   const t = useT();
   return (
     <div className="space-y-10">
       {/* Goals */}
-      <section>
+      <section style={FADE(0.05)}>
         <SectionHead icon={<Target size={17} />} label={t.lesson.learningGoals} />
         <div className="space-y-2 mt-4">
           {lesson.learningGoals.map((g, i) => (
@@ -436,7 +546,7 @@ function LearnView({ lesson }: { lesson: Lesson }) {
       </section>
 
       {/* Concepts */}
-      <section>
+      <section style={FADE(0.1)}>
         <SectionHead icon={<Lightbulb size={17} />} label={t.lesson.keyConcepts} sub={t.lesson.clickToExpand} />
         <div className="grid gap-3 sm:grid-cols-2 mt-4">
           {lesson.keyConcepts.map((c) => <ConceptCard key={c.term} c={c} />)}
@@ -444,16 +554,18 @@ function LearnView({ lesson }: { lesson: Lesson }) {
       </section>
 
       {/* Interactive: Tradition Grid */}
-      <TraditionGrid concepts={lesson.keyConcepts} />
+      <div style={FADE(0.15)}>
+        <TraditionGrid concepts={lesson.keyConcepts} />
+      </div>
 
       {/* Narrative */}
-      <section>
+      <section style={FADE(0.2)}>
         <SectionHead icon={<BookOpen size={17} />} label={t.lesson.theLesson} />
-        <div className="lesson-prose mt-6">{renderMd(lesson.narrative)}</div>
+        <div className="lesson-prose lesson-drop-cap mt-6">{renderMd(lesson.narrative)}</div>
       </section>
 
       {/* Discussion */}
-      <section>
+      <section style={FADE(0.25)}>
         <SectionHead icon={<MessageCircle size={17} />} label={t.lesson.discussion} />
         <div className="space-y-3 mt-4">
           {lesson.discussionPrompts.map((q, i) => (
@@ -469,15 +581,22 @@ function LearnView({ lesson }: { lesson: Lesson }) {
       </section>
 
       {/* Interactive: Cross-Tradition Bridge */}
-      <CrossTraditionPanel lesson={lesson} />
+      <div style={FADE(0.3)}>
+        <CrossTraditionPanel lesson={lesson} />
+      </div>
 
       {/* Readings */}
-      <section>
+      <section style={FADE(0.35)}>
         <SectionHead icon={<BookMarked size={17} />} label={t.lesson.readings} />
         <div className="grid gap-3 sm:grid-cols-2 mt-4">
           {lesson.readings.map((r, i) => <ReadingCard key={i} r={r} />)}
         </div>
       </section>
+
+      {/* Prev / Next navigation */}
+      <div style={FADE(0.4)}>
+        <LessonNavFooter slug={lesson.topicSlug} level={lesson.level} />
+      </div>
     </div>
   );
 }

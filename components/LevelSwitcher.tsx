@@ -1,14 +1,19 @@
 "use client";
 import Link from "next/link";
-import { ArrowLeft, PenLine } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { Level } from "@/lib/types";
-import { useT } from "@/lib/i18n";
+import { useApp } from "@/lib/i18n";
 import LevelBadge from "./LevelBadge";
+import { getTopicBySlug } from "@/lib/curriculum";
 
 const LEVELS: Level[] = ["beginner", "intermediate", "advanced"];
 
 export default function LevelSwitcher({ slug, currentLevel }: { slug: string; currentLevel: Level }) {
-  const t = useT();
+  const { locale, t } = useApp();
+  const isHe = locale === "he";
+  const topic = getTopicBySlug(slug);
+  const topicTitle = topic ? (isHe ? (topic.he?.title ?? topic.title) : topic.title) : slug.replace(/-/g, " ");
+
   return (
     <div className="sticky top-14 z-40 flex items-center justify-between px-6 py-2.5"
       style={{ background: "rgba(13,17,23,0.9)", backdropFilter: "blur(12px)", borderBottom: "1px solid var(--border-color)" }}>
@@ -17,6 +22,12 @@ export default function LevelSwitcher({ slug, currentLevel }: { slug: string; cu
         <ArrowLeft size={12} className="flip-rtl" />
         {t.lesson.backCatalog}
       </Link>
+
+      {/* Topic title — hidden on small screens */}
+      <p className="hidden md:block text-sm font-medium truncate max-w-xs"
+        style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1rem", color: "var(--cream-dim)" }}>
+        {topicTitle}
+      </p>
 
       <div className="flex items-center gap-1.5">
         <span className="text-xs me-1" style={{ color: "var(--text-muted)" }}>{t.lesson.levelSwitcher}</span>
@@ -27,11 +38,6 @@ export default function LevelSwitcher({ slug, currentLevel }: { slug: string; cu
             {t.levels[l]}
           </Link>
         ))}
-      </div>
-
-      <div className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-muted)" }}>
-        <PenLine size={12} />
-        <span className="hidden sm:inline">Switch mode on the lesson</span>
       </div>
     </div>
   );
