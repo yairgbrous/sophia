@@ -11,7 +11,8 @@ import { getLastRead, getReadCount } from "@/lib/progress";
 const TRAD_IDS = ["jewish", "greek", "modern"] as const;
 
 export default function Home() {
-  const { t } = useApp();
+  const { t, locale } = useApp();
+  const isHe = locale === "he";
   const featured = TOPICS.slice(0, 6);
   const connection = TRADITION_CONNECTIONS[0];
 
@@ -233,32 +234,40 @@ export default function Home() {
           background: "linear-gradient(135deg, var(--gold-faint), rgba(41,128,185,0.03))",
           border: "1px solid var(--border-color)",
         }}>
-          <div className="flex flex-col md:flex-row items-start md:items-center gap-4 mb-5">
-            {[connection.from, connection.to].map((item, i) => (
+          {(() => {
+            const heConn = isHe && connection.he ? connection.he : null;
+            const items = [heConn?.from ?? connection.from, heConn?.to ?? connection.to];
+            return (
               <>
-                {i === 1 && <ArrowRight key="arrow" size={18} style={{ color: "var(--gold)", flexShrink: 0 }} className="flip-rtl" />}
-                <div key={item} className="rounded-xl px-4 py-2 text-sm font-medium"
-                  style={{
-                    background: i === 0 ? "rgba(41,128,185,0.1)" : "rgba(192,57,43,0.1)",
-                    border: `1px solid ${i === 0 ? "rgba(41,128,185,0.3)" : "rgba(192,57,43,0.3)"}`,
-                    color: i === 0 ? "var(--greek-color)" : "var(--jewish-color)",
-                    fontFamily: "'Cormorant Garamond', serif",
-                    fontSize: "1.05rem",
-                  }}>
-                  {item}
+                <div className="flex flex-col md:flex-row items-start md:items-center gap-4 mb-5">
+                  {items.map((item, i) => (
+                    <>
+                      {i === 1 && <ArrowRight key="arrow" size={18} style={{ color: "var(--gold)", flexShrink: 0 }} className="flip-rtl" />}
+                      <div key={item} className="rounded-xl px-4 py-2 text-sm font-medium"
+                        style={{
+                          background: i === 0 ? "rgba(41,128,185,0.1)" : "rgba(192,57,43,0.1)",
+                          border: `1px solid ${i === 0 ? "rgba(41,128,185,0.3)" : "rgba(192,57,43,0.3)"}`,
+                          color: i === 0 ? "var(--greek-color)" : "var(--jewish-color)",
+                          fontFamily: isHe ? "'Frank Ruhl Libre', serif" : "'Cormorant Garamond', serif",
+                          fontSize: "1.05rem",
+                        }}>
+                        {item}
+                      </div>
+                    </>
+                  ))}
                 </div>
+                <p className="text-base leading-relaxed" style={{ fontFamily: isHe ? "'Frank Ruhl Libre', serif" : "'EB Garamond', serif", color: "var(--text-secondary)", fontSize: "1.1rem" }}>
+                  {heConn?.insight ?? connection.insight}
+                </p>
               </>
-            ))}
-          </div>
-          <p className="text-base leading-relaxed" style={{ fontFamily: "'EB Garamond', serif", color: "var(--text-secondary)", fontSize: "1.1rem" }}>
-            {connection.insight}
-          </p>
+            );
+          })()}
           <div className="flex gap-2 mt-4">
             {connection.topics.map((topic) => (
               <Link key={topic} href={`/learn/beginner/${topic}`}
                 className="text-xs px-2 py-1 rounded-lg transition-colors"
                 style={{ background: "var(--gold-faint)", border: "1px solid var(--border-color)", color: "var(--gold-dim)" }}>
-                {topic.replace(/-/g, " ")}
+                {isHe ? (TOPICS.find((tp) => tp.slug === topic)?.he?.title ?? topic.replace(/-/g, " ")) : topic.replace(/-/g, " ")}
               </Link>
             ))}
           </div>

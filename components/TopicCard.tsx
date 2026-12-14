@@ -22,6 +22,18 @@ const ICONS: Record<string, string> = {
   "Metaphysics / Existentialism": "⟁",
 };
 
+const TRAD_HEX: Record<string, string> = {
+  jewish: "#e06c5a", greek: "#5ba3d9", modern: "#52c97f",
+  analytic: "#b97ed9", continental: "#c9a84c", eastern: "#e67e22",
+  islamic: "#1abc9c", african: "#d35400", other: "#7f8c8d",
+};
+
+const TRAD_GLYPHS: Record<string, string> = {
+  jewish: "א", greek: "φ", modern: "∞",
+  analytic: "∴", continental: "§", eastern: "禅",
+  islamic: "٭", african: "☉", other: "◉",
+};
+
 interface Props {
   topic: Topic;
   defaultLevel?: string;
@@ -30,6 +42,9 @@ interface Props {
 export default function TopicCard({ topic, defaultLevel = "beginner" }: Props) {
   const { locale, t } = useApp();
   const icon = ICONS[topic.domain] ?? "●";
+  const primaryTrad = topic.traditions[0] ?? "other";
+  const tradColor = TRAD_HEX[primaryTrad] ?? "#7f8c8d";
+  const tradGlyph = TRAD_GLYPHS[primaryTrad] ?? "◉";
 
   const [readLevels, setReadLevels] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -52,10 +67,21 @@ export default function TopicCard({ topic, defaultLevel = "beginner" }: Props) {
   void levelLabel; // used implicitly via t.levels display
 
   return (
-    <Link href={`/learn/${defaultLevel}/${topic.slug}`} className="card group block p-6 relative overflow-hidden">
+    <Link href={`/learn/${defaultLevel}/${topic.slug}`} className="card group block p-6 relative overflow-hidden"
+      style={{ borderTop: `3px solid ${tradColor}` }}>
+      {/* Tradition glyph watermark */}
+      <div className="absolute top-1 end-3 select-none pointer-events-none" style={{
+        fontFamily: "'Cormorant Garamond', serif",
+        fontSize: "4.5rem",
+        color: `${tradColor}18`,
+        fontWeight: 700,
+        lineHeight: 1,
+      }}>
+        {tradGlyph}
+      </div>
       {/* Hover glow */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse at top right, var(--gold-faint) 0%, transparent 60%)" }} />
+        style={{ background: `radial-gradient(ellipse at top right, ${tradColor}10 0%, transparent 60%)` }} />
 
       {/* Domain icon */}
       <div className="text-3xl mb-3" style={{ color: "var(--gold)", fontFamily: "monospace" }}>{icon}</div>

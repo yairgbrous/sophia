@@ -32,10 +32,13 @@ export default function CurriculumPage() {
           </h2>
           <p className="text-sm mb-6" style={{ color: "var(--text-muted)" }}>{t.curriculum.bridgesSub}</p>
           <div className="space-y-4">
-            {TRADITION_CONNECTIONS.map((conn, i) => (
+            {TRADITION_CONNECTIONS.map((conn, i) => {
+              const heConn = isHe && conn.he ? conn.he : null;
+              const items = [heConn?.from ?? conn.from, heConn?.to ?? conn.to];
+              return (
               <div key={i} className="card rounded-2xl p-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-4">
-                  {[conn.from, conn.to].map((item, j) => (
+                  {items.map((item, j) => (
                     <>
                       {j === 1 && <ArrowRight key="arr" size={15} style={{ color: "var(--gold)", flexShrink: 0 }} className="flip-rtl" />}
                       <div key={item} className="rounded-xl px-3 py-1.5 text-sm font-medium flex-shrink-0"
@@ -43,7 +46,7 @@ export default function CurriculumPage() {
                           background: j === 0 ? "rgba(41,128,185,0.1)" : "rgba(192,57,43,0.1)",
                           border: `1px solid ${j === 0 ? "rgba(41,128,185,0.3)" : "rgba(192,57,43,0.3)"}`,
                           color: j === 0 ? "var(--greek-color)" : "var(--jewish-color)",
-                          fontFamily: "'Cormorant Garamond', serif",
+                          fontFamily: isHe ? "'Frank Ruhl Libre', serif" : "'Cormorant Garamond', serif",
                           fontSize: "1rem",
                         }}>
                         {item}
@@ -52,20 +55,21 @@ export default function CurriculumPage() {
                   ))}
                 </div>
                 <p className="text-sm leading-relaxed mb-4"
-                  style={{ fontFamily: "'EB Garamond', serif", fontSize: "1.05rem", color: "var(--text-secondary)" }}>
-                  {conn.insight}
+                  style={{ fontFamily: isHe ? "'Frank Ruhl Libre', serif" : "'EB Garamond', serif", fontSize: "1.05rem", color: "var(--text-secondary)" }}>
+                  {heConn?.insight ?? conn.insight}
                 </p>
                 <div className="flex gap-2">
                   {conn.topics.map((tp) => (
                     <Link key={tp} href={`/learn/beginner/${tp}`}
                       className="text-xs px-2 py-1 rounded-lg transition-colors hover:opacity-80"
                       style={{ background: "var(--gold-faint)", border: "1px solid var(--border-color)", color: "var(--gold-dim)" }}>
-                      {tp.replace(/-/g, " ")}
+                      {isHe ? (TOPICS.find((t) => t.slug === tp)?.he?.title ?? tp.replace(/-/g, " ")) : tp.replace(/-/g, " ")}
                     </Link>
                   ))}
                 </div>
               </div>
-            ))}
+            );
+            })}
           </div>
         </section>
 

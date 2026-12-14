@@ -14,7 +14,7 @@ import TraditionBadge from "./TraditionBadge";
 import LevelBadge from "./LevelBadge";
 import ModeToggle from "./ModeToggle";
 import { getLesson } from "@/lib/content";
-import { getAdjacentLessons } from "@/lib/curriculum";
+import { getAdjacentLessons, getTopicBySlug } from "@/lib/curriculum";
 import { markRead } from "@/lib/progress";
 
 // ─── Tradition colour palette ──────────────────────────────────────────────────
@@ -437,6 +437,10 @@ export default function LessonPage({ slug, level }: Props) {
   }
 
   const bp = lesson.teachingBlueprint;
+  const topicMeta = getTopicBySlug(slug);
+  const topicDisplay = topicMeta
+    ? (locale === "he" ? (topicMeta.he?.title ?? topicMeta.title) : topicMeta.title)
+    : slug.replace(/-/g, " ");
 
   return (
     <div style={{ minHeight: "100vh", paddingBottom: "5rem" }}>
@@ -464,7 +468,7 @@ export default function LessonPage({ slug, level }: Props) {
           <div className="flex items-center gap-2 text-xs mb-5" style={{ color: "var(--text-muted)" }}>
             <span>{t.lesson.breadcrumbPhilosophy}</span>
             <ArrowRight size={12} className="flip-rtl" />
-            <span style={{ color: "var(--text-secondary)" }}>{slug.replace(/-/g, " ")}</span>
+            <span style={{ color: "var(--text-secondary)" }}>{topicDisplay}</span>
             <ArrowRight size={12} className="flip-rtl" />
             <LevelBadge level={lesson.level} />
           </div>
@@ -472,11 +476,31 @@ export default function LessonPage({ slug, level }: Props) {
           {/* Title + toggle */}
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div>
+              {/* Hebrew topic title badge when locale=he */}
+              {locale === "he" && topicMeta?.he?.title && (
+                <div className="flex items-center gap-2 mb-2">
+                  <p style={{
+                    fontFamily: "'Frank Ruhl Libre', serif",
+                    fontSize: "clamp(1.3rem, 3.5vw, 1.8rem)",
+                    fontWeight: 700,
+                    color: "var(--gold)",
+                    lineHeight: 1.1,
+                  }}>
+                    {topicMeta.he.title}
+                  </p>
+                  <span className="text-xs px-2 py-0.5 rounded-full" style={{
+                    background: "rgba(255,255,255,0.05)",
+                    border: "1px solid var(--border-color)",
+                    color: "var(--text-muted)",
+                    fontFamily: "sans-serif",
+                  }}>EN</span>
+                </div>
+              )}
               <h1 style={{
                 fontFamily: "'Cormorant Garamond', serif",
-                fontSize: "clamp(2rem, 5vw, 3rem)",
+                fontSize: locale === "he" ? "clamp(1.4rem, 3.5vw, 2.2rem)" : "clamp(2rem, 5vw, 3rem)",
                 fontWeight: 600,
-                color: "var(--cream)",
+                color: locale === "he" ? "var(--text-secondary)" : "var(--cream)",
                 lineHeight: 1.1,
                 marginBottom: "0.5rem",
               }}>

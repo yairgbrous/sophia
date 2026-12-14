@@ -349,60 +349,110 @@ export const TRADITION_CONNECTIONS = [
     to: "Maimonides' God as pure intellect",
     topics: ["god-and-being", "truth-and-knowledge"],
     insight: "Both identify ultimate reality with reason itself, not with a personal being who intervenes.",
+    he: {
+      from: "צורת הטוב של אפלטון",
+      to: "אלוהים כשכל טהור אצל הרמב״ם",
+      insight: "שניהם מזהים את המציאות האולטימטיבית עם התבונה עצמה, לא עם ישות אישית המתערבת בעולם.",
+    },
   },
   {
     from: "Aristotle's eudaimonia",
     to: "Musar's middot (character traits)",
     topics: ["ethics-and-the-good-life"],
     insight: "Both traditions ground ethics in character formation rather than rule-following.",
+    he: {
+      from: "האוּדַמוֹנִיָּה של אריסטו",
+      to: "מידות המוסר היהודי",
+      insight: "שתי המסורות מבססות את האתיקה על עיצוב האופי ולא על קיום חוקים.",
+    },
   },
   {
     from: "Heraclitean Logos",
     to: "Philo's Divine Word / Kabbalistic Sefirot",
     topics: ["language-and-meaning", "god-and-being"],
     insight: "The Greek logos was consciously reinterpreted in Hellenistic Jewish thought as the first divine emanation.",
+    he: {
+      from: "הלוגוס ההרקליטי",
+      to: "המילה האלוהית של פילון / ספירות הקבלה",
+      insight: "הלוגוס היווני פורש מחדש במחשבה היהודית ההלניסטית כאצילות האלוהית הראשונה.",
+    },
   },
   {
     from: "Socratic elenchus (cross-examination)",
     to: "Talmudic machloket l'shem shamayim (argument for heaven's sake)",
     topics: ["truth-and-knowledge", "community-and-covenant"],
     insight: "Both traditions treat productive disagreement as the primary vehicle for approaching truth.",
+    he: {
+      from: "האֶלֶנְכוֹס הסוקרטי (חקירה מוצלבת)",
+      to: "מחלוקת לשם שמיים (בתלמוד)",
+      insight: "שתי המסורות רואות בוויכוח פורה את הדרך המרכזית להתקרב לאמת.",
+    },
   },
   {
     from: "Aristotle's polis",
     to: "Jewish brit (covenant)",
     topics: ["community-and-covenant", "justice-and-society"],
     insight: "Both see political belonging not as optional but as constitutive of full humanity.",
+    he: {
+      from: "הפוֹלִיס של אריסטו",
+      to: "הברית היהודית",
+      insight: "שניהם רואים בשייכות פוליטית-קהילתית לא אפשרות אלא תנאי הכרחי לאנושיות מלאה.",
+    },
   },
   {
     from: "Stoic amor fati (love of fate)",
     to: "Jewish bitachon (trust in God)",
     topics: ["free-will-and-determinism"],
     insight: "Both counsel acceptance of what cannot be changed while insisting on moral agency in what can.",
+    he: {
+      from: "אמוֹר פָאטִי הסטואי (אהבת הגורל)",
+      to: "בִּטָּחוֹן יהודי",
+      insight: "שניהם ממליצים לקבל את מה שאי-אפשר לשנות, תוך עמידה על אחריות מוסרית במה שניתן.",
+    },
   },
   {
     from: "Plato's Phaedo on the soul's immortality",
     to: "Olam Ha-Ba and the resurrection debates",
     topics: ["death-and-afterlife", "self-and-identity"],
     insight: "Greek and Jewish thought converge on survival of the soul but diverge sharply on what that survival means.",
+    he: {
+      from: "פָּאִידוֹן של אפלטון על אלמוות הנפש",
+      to: "עולם הבא ודיוני התחייה",
+      insight: "המחשבה היוונית והיהודית מתכנסות על שרידת הנשמה אך נחלקות על פשרה.",
+    },
   },
   {
     from: "Kant's categorical imperative",
     to: "The Golden Rule (Hillel's formulation)",
     topics: ["ethics-and-the-good-life", "community-and-covenant"],
     insight: "Hillel's negative formulation ('Do not do to others…') and Kant's universalizability test reach similar territory through radically different methods.",
+    he: {
+      from: "הציווי הקטגורי של קאנט",
+      to: "כלל הזהב (נוסח הלל)",
+      insight: "נוסחו השלילי של הלל ('מה ששנוא עליך…') ומבחן ההכללה של קאנט מגיעים לאותו תחום בדרכים שונות לחלוטין.",
+    },
   },
   {
     from: "Sartrean radical freedom",
     to: "Hasidic avodah (service through every act)",
     topics: ["self-and-identity", "ethics-and-the-good-life"],
     insight: "Both reject passive existence: for Sartre we are condemned to choose; for Hasidism, every moment is an opportunity for divine service.",
+    he: {
+      from: "חופש הרצון הרדיקלי של סארטר",
+      to: "עבודת ה׳ החסידית (עבודה בכל מעשה)",
+      insight: "שניהם דוחים קיום פסיבי: לסארטר אנו מחויבים לבחור; לחסידות, כל רגע הוא הזדמנות לעבודת ה׳.",
+    },
   },
   {
     from: "Camus' absurd revolt",
     to: "Job's refusal to offer false comfort",
     topics: ["suffering-and-theodicy"],
     insight: "Job and Camus share the refusal to accept dishonest consolation — both insist on the legitimacy of protest.",
+    he: {
+      from: "מרד האבסורד של קאמי",
+      to: "סירובו של איוב לנחמה כוזבת",
+      insight: "איוב וקאמי חולקים את הסירוב לנחמה בלתי-כנה — שניהם עומדים על לגיטימיות המחאה.",
+    },
   },
 ];
 

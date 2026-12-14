@@ -16,7 +16,7 @@ export default function LevelSwitcher({ slug, currentLevel }: { slug: string; cu
 
   return (
     <div className="sticky top-14 z-40 flex items-center justify-between px-6 py-2.5"
-      style={{ background: "rgba(13,17,23,0.9)", backdropFilter: "blur(12px)", borderBottom: "1px solid var(--border-color)" }}>
+      style={{ background: "var(--nav-bg)", backdropFilter: "blur(12px)", borderBottom: "1px solid var(--border-color)" }}>
       <Link href="/learn" className="flex items-center gap-1.5 text-xs transition-colors hover:opacity-80"
         style={{ color: "var(--text-muted)" }}>
         <ArrowLeft size={12} className="flip-rtl" />
