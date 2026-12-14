@@ -145,12 +145,12 @@ function TraditionGrid({ concepts }: { concepts: KeyConcept[] }) {
       </div>
 
       {/* Concept rows */}
-      <div className="divide-y" style={{ divideColor: "var(--border-color)" }}>
-        {filtered.map((c) => {
+      <div>
+        {filtered.map((c, idx) => {
           const col = c.tradition ? (TRAD_COLORS[c.tradition] ?? TRAD_COLORS.other) : TRAD_COLORS.other;
           return (
             <div key={c.term} className="px-5 py-3 flex items-start gap-3"
-              style={{ background: col.bg }}>
+              style={{ background: col.bg, borderTop: idx > 0 ? "1px solid var(--border-color)" : "none" }}>
               <div className="flex-shrink-0 mt-1">
                 <span className="text-xs px-2 py-0.5 rounded-full font-medium"
                   style={{ background: col.bg, border: `1px solid ${col.border}`, color: col.text }}>

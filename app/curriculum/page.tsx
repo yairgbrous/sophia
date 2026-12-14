@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { TOPICS, TRADITION_CONNECTIONS, STYLE_GUIDE } from "@/lib/curriculum";
-import { useT } from "@/lib/i18n";
+import { useApp } from "@/lib/i18n";
 import TraditionBadge from "@/components/TraditionBadge";
 
 export default function CurriculumPage() {
-  const t = useT();
+  const { locale, t } = useApp();
+  const isHe = locale === "he";
   const domains = Array.from(new Set(TOPICS.map((tp) => tp.domain)));
 
   return (
@@ -88,7 +89,7 @@ export default function CurriculumPage() {
                       <div>
                         <p className="font-semibold mb-1 group-hover:text-[var(--gold)] transition-colors"
                           style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem", color: "var(--cream)" }}>
-                          {topic.title}
+                          {isHe ? (topic.he?.title ?? topic.title) : topic.title}
                         </p>
                         <div className="flex flex-wrap gap-1">
                           {topic.traditions.slice(0, 3).map((tr) => <TraditionBadge key={tr} tradition={tr} />)}

@@ -163,7 +163,7 @@ And deeper still: if God created the world through speech, and human language pa
     ],
     textEncounter: {
       description: "Genesis 1 on God's creative speech vs. Austin on performative utterances.",
-      passage: "GENESIS 1:3: 'And God said, Let there be light — and there was light.' AUSTIN (1962): 'I do not "describe" or "report" or "state" or "explain" something when I say "I promise." I make a promise … [Performatives] are not true or false but happy or unhappy.'",
+      passage: `GENESIS 1:3: 'And God said, Let there be light — and there was light.' AUSTIN (1962): 'I do not "describe" or "report" or "state" or "explain" something when I say "I promise." I make a promise … [Performatives] are not true or false but happy or unhappy.'`,
       source: "Genesis 1; Austin, How to Do Things with Words",
       readingQuestions: ["Does Austin's theory of performatives make divine creative speech seem less mysterious — or more?", "If 'I promise' creates an obligation, what does 'Let there be light' create?", "What would it mean for a human being to have speech that is creative in the way divine speech is creative?"],
       durationMinutes: 12,

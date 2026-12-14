@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import { TOPICS } from "@/lib/curriculum";
 import type { Level, Tradition } from "@/lib/types";
-import { useT } from "@/lib/i18n";
+import { useApp } from "@/lib/i18n";
 import TopicCard from "@/components/TopicCard";
 
 const LEVELS: Level[] = ["beginner", "intermediate", "advanced"];
@@ -11,7 +11,7 @@ const TRADITIONS: Tradition[] = ["jewish", "greek", "modern", "analytic", "conti
 const DOMAINS = Array.from(new Set(TOPICS.map((t) => t.domain))).sort();
 
 export default function LearnPage() {
-  const t = useT();
+  const { locale, t } = useApp();
   const [search, setSearch] = useState("");
   const [lvl, setLvl] = useState<Level | "all">("all");
   const [trad, setTrad] = useState<Tradition | "all">("all");
@@ -19,8 +19,10 @@ export default function LearnPage() {
 
   const filtered = TOPICS.filter((tp) => {
     const q = search.toLowerCase();
+    const heTitle = tp.he?.title?.toLowerCase() ?? "";
+    const heDesc = tp.he?.shortDescription?.toLowerCase() ?? "";
     return (
-      (!q || tp.title.toLowerCase().includes(q) || tp.domain.toLowerCase().includes(q) || tp.shortDescription.toLowerCase().includes(q)) &&
+      (!q || tp.title.toLowerCase().includes(q) || tp.domain.toLowerCase().includes(q) || tp.shortDescription.toLowerCase().includes(q) || (locale === "he" && (heTitle.includes(q) || heDesc.includes(q)))) &&
       (lvl === "all" || tp.levels.includes(lvl)) &&
       (trad === "all" || tp.traditions.includes(trad)) &&
       (domain === "all" || tp.domain === domain)
