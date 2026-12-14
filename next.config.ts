@@ -4,7 +4,7 @@ const securityHeaders = [
   // Force HTTPS for 2 years; tell search engines / browsers to never use HTTP
   {
     key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
+    value: "max-age=63072000; includeSubDomains",
   },
   // Prevent MIME-type sniffing (stops certain XSS vectors)
   {

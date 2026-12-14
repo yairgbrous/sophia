@@ -1,10 +1,12 @@
 "use client";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, GraduationCap, Map, Sparkles } from "lucide-react";
-import { TOPICS, TRADITION_CONNECTIONS } from "@/lib/curriculum";
+import { ArrowRight, BookOpen, GraduationCap, Map, Sparkles, PlayCircle } from "lucide-react";
+import { TOPICS, TRADITION_CONNECTIONS, getTopicBySlug } from "@/lib/curriculum";
 import { useApp } from "@/lib/i18n";
 import TopicCard from "@/components/TopicCard";
 import TraditionBadge from "@/components/TraditionBadge";
+import { getLastRead, getReadCount } from "@/lib/progress";
 
 const TRAD_IDS = ["jewish", "greek", "modern"] as const;
 
@@ -12,6 +14,15 @@ export default function Home() {
   const { t } = useApp();
   const featured = TOPICS.slice(0, 6);
   const connection = TRADITION_CONNECTIONS[0];
+
+  const [lastRead, setLastRead] = useState<{ slug: string; level: string } | null>(null);
+  const [readCount, setReadCount] = useState(0);
+  useEffect(() => {
+    const update = () => { setLastRead(getLastRead()); setReadCount(getReadCount()); };
+    update();
+    window.addEventListener("sophia:progress", update);
+    return () => window.removeEventListener("sophia:progress", update);
+  }, []);
 
   const tradData = {
     jewish: t.traditions.jewish,
@@ -105,6 +116,39 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── Continue Learning ─────────────────────────────────────────── */}
+      {lastRead && (() => {
+        const topic = getTopicBySlug(lastRead.slug);
+        const title = topic?.title ?? lastRead.slug.replace(/-/g, " ");
+        const levelCap = lastRead.level.charAt(0).toUpperCase() + lastRead.level.slice(1);
+        return (
+          <section className="max-w-5xl mx-auto px-6 pb-6">
+            <Link href={`/learn/${lastRead.level}/${lastRead.slug}`}
+              className="flex items-center gap-4 rounded-2xl px-5 py-4 group transition-all hover:scale-[1.01]"
+              style={{ background: "var(--gold-faint)", border: "1px solid var(--border-hover)" }}>
+              <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+                style={{ background: "rgba(201,168,76,0.15)", border: "1px solid var(--border-hover)" }}>
+                <PlayCircle size={20} style={{ color: "var(--gold)" }} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs uppercase tracking-widest mb-0.5" style={{ color: "var(--text-muted)" }}>
+                  Continue Learning · {readCount} lesson{readCount !== 1 ? "s" : ""} read
+                </p>
+                <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem", color: "var(--cream)", fontWeight: 600 }}>
+                  {title}
+                </p>
+              </div>
+              <span className="text-xs px-2 py-0.5 rounded-full flex-shrink-0" style={{
+                background: `pill-${lastRead.level}`, color: "var(--text-secondary)", border: "1px solid var(--border-color)"
+              }}>
+                {levelCap}
+              </span>
+              <ArrowRight size={16} className="flip-rtl flex-shrink-0 group-hover:translate-x-1 transition-transform" style={{ color: "var(--gold)" }} />
+            </Link>
+          </section>
+        );
+      })()}
 
       {/* ── Learn / Teach cards ────────────────────────────────────────── */}
       <section className="max-w-5xl mx-auto px-6 pb-16">

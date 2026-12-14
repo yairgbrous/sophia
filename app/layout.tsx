@@ -2,11 +2,21 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AppProvider } from "@/lib/i18n";
 import Nav from "@/components/Nav";
+import PageTransition from "@/components/PageTransition";
+
+const BASE = "https://sophia-pied-pi.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Sophia — Philosophy for Every Level",
+  title: { default: "Sophia — Philosophy for Every Level", template: "%s — Sophia" },
   description:
     "Learn and teach philosophy across Jewish, Greek, modern, and world traditions. Bilingual English and Hebrew. Switch between learner and teacher mode on every lesson.",
+  metadataBase: new URL(BASE),
+  openGraph: {
+    siteName: "Sophia",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -19,7 +29,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <AppProvider>
           <Nav />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1">
+            <PageTransition>{children}</PageTransition>
+          </main>
         </AppProvider>
       </body>
     </html>

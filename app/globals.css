@@ -317,3 +317,24 @@ input:focus, select:focus {
   .lesson-prose { font-size: 1.05rem; }
   h1 { font-size: 2rem !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   PRINT — teaching blueprint
+══════════════════════════════════════════════════════════════ */
+@media print {
+  .no-print { display: none !important; }
+  nav, .nav-glass { display: none !important; }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+  .lesson-prose { color: #111 !important; font-size: 11pt; }
+  .lesson-prose h2, .lesson-prose h3 { color: #111 !important; border-color: #ccc !important; }
+  .lesson-prose blockquote { border-color: #666 !important; background: #f8f8f8 !important; color: #333 !important; }
+  a { color: #000 !important; text-decoration: underline; }
+  h1, h2, h3, h4 { color: #000 !important; }
+  .card { border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; }
+  @page { margin: 2cm; }
+}

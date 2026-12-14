@@ -5,6 +5,7 @@ import {
   BookOpen, GraduationCap, Clock, Target, Lightbulb,
   MessageCircle, BookMarked, Users, ArrowRight, GitMerge,
   ChevronDown, ChevronUp, ChevronLeft, ArrowUp, CheckCircle2, Loader2,
+  Layers, Printer,
 } from "lucide-react";
 import type { Lesson, KeyConcept, ReadingItem, Tradition } from "@/lib/types";
 import type { Level } from "@/lib/types";
@@ -14,6 +15,7 @@ import LevelBadge from "./LevelBadge";
 import ModeToggle from "./ModeToggle";
 import { getLesson } from "@/lib/content";
 import { getAdjacentLessons } from "@/lib/curriculum";
+import { markRead } from "@/lib/progress";
 
 // ─── Tradition colour palette ──────────────────────────────────────────────────
 const TRAD_COLORS: Record<string, { bg: string; border: string; text: string }> = {
@@ -400,6 +402,7 @@ export default function LessonPage({ slug, level }: Props) {
     setLoading(true);
     const l = await getLesson(slug, level, locale);
     setLesson(l);
+    if (l) markRead(slug, level);
     setLoading(false);
   }, [slug, level, locale]);
 
@@ -483,7 +486,14 @@ export default function LessonPage({ slug, level }: Props) {
                 {lesson.subtitle}
               </p>
             </div>
-            <div className="flex-shrink-0 mt-1">
+            <div className="flex items-center gap-2 flex-shrink-0 mt-1">
+              <Link href={`/flashcards/${slug}`}
+                className="no-print flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all hover:scale-105"
+                style={{ background: "var(--gold-faint)", border: "1px solid var(--border-hover)", color: "var(--gold)" }}
+                title="Study flashcards">
+                <Layers size={12} />
+                Flashcards
+              </Link>
               <ModeToggle mode={mode} onChange={setMode} />
             </div>
           </div>
@@ -614,9 +624,17 @@ function TeachView({ lesson }: { lesson: Lesson }) {
       <div className="rounded-2xl p-6" style={{ background: "rgba(41,128,185,0.06)", border: "1px solid rgba(41,128,185,0.2)" }}>
         <div className="flex items-center gap-3 mb-4">
           <GraduationCap size={20} style={{ color: "var(--greek-color)" }} />
-          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.4rem", color: "var(--cream)" }}>
+          <h2 className="flex-1" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.4rem", color: "var(--cream)" }}>
             {t.lesson.blueprint}{lesson.title}
           </h2>
+          <button
+            onClick={() => window.print()}
+            className="no-print flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all hover:scale-105"
+            style={{ background: "rgba(41,128,185,0.1)", border: "1px solid rgba(41,128,185,0.3)", color: "var(--greek-color)" }}
+            title="Print blueprint">
+            <Printer size={12} />
+            Print
+          </button>
         </div>
         <div className="flex flex-wrap gap-4 text-sm" style={{ color: "var(--text-secondary)" }}>
           <span className="flex items-center gap-1.5"><Clock size={13} style={{ color: "var(--greek-color)" }} />{bp.classTimeMinutes} {t.lesson.totalTime}</span>

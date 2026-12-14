@@ -1,9 +1,11 @@
 "use client";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Topic } from "@/lib/types";
 import { useApp } from "@/lib/i18n";
 import TraditionBadge from "./TraditionBadge";
+import { isRead } from "@/lib/progress";
 
 const ICONS: Record<string, string> = {
   "Epistemology": "◈",
@@ -28,6 +30,14 @@ interface Props {
 export default function TopicCard({ topic, defaultLevel = "beginner" }: Props) {
   const { locale, t } = useApp();
   const icon = ICONS[topic.domain] ?? "●";
+
+  const [readLevels, setReadLevels] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    const update = () => setReadLevels(new Set(topic.levels.filter((l) => isRead(topic.slug, l))));
+    update();
+    window.addEventListener("sophia:progress", update);
+    return () => window.removeEventListener("sophia:progress", update);
+  }, [topic.slug, topic.levels]);
   const domainLabel = t.domains[topic.domain] ?? topic.domain;
   const levelLabel  = t.levels[defaultLevel as "beginner" | "intermediate" | "advanced"] ?? defaultLevel;
 
@@ -78,7 +88,8 @@ export default function TopicCard({ topic, defaultLevel = "beginner" }: Props) {
       <div className="flex items-center justify-between">
         <div className="flex gap-1.5">
           {topic.levels.map((l) => (
-            <span key={l} className={`text-xs px-2 py-0.5 rounded-full pill-${l}`}>
+            <span key={l} className={`text-xs px-2 py-0.5 rounded-full pill-${l} flex items-center gap-1`}>
+              {readLevels.has(l) && <CheckCircle2 size={9} />}
               {t.levels[l]}
             </span>
           ))}
